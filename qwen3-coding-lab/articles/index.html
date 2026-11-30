@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles · Qwen3 Coding Lab</title>
+<meta name="description" content="All research notes from Qwen3 Coding Lab.">
+<link rel="canonical" href="https://dranimalis.is-a.dev/qwen3-coding-lab/articles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qwen3 Coding Lab">
+<meta property="og:title" content="Articles">
+<meta property="og:description" content="All research notes from Qwen3 Coding Lab.">
+<meta property="og:url" content="https://dranimalis.is-a.dev/qwen3-coding-lab/articles/">
+<meta property="og:image" content="https://dranimalis.is-a.dev/qwen3-coding-lab/assets/img/og-home.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080c12">
+<link rel="icon" href="/qwen3-coding-lab/assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Qwen3 Coding Lab" href="/qwen3-coding-lab/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/qwen3-coding-lab/assets/lab.css">
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav scrolled" id="nav" aria-label="Site">
+<div class="nav-inner">
+<a href="/" class="logo" aria-label="Dr_Animalis home">Dr_Animalis<span class="dot">.is-a.dev</span></a>
+<ul class="nav-links"><li><a class="nav-link" href="/">Home</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#projects">Projects</a></li><li><a class="nav-link" href="/#skills">Skills</a></li><li><a class="nav-link" href="/#contact">Contact</a></li><li><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></li></ul>
+<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/#about">About</a><a class="nav-link" href="/#projects">Projects</a><a class="nav-link" href="/#skills">Skills</a><a class="nav-link" href="/#contact">Contact</a><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></div>
+<div class="lab-bar"><nav class="lab-wrap" aria-label="Qwen3 Coding Lab"><span class="lab-mark">qwen3-lab/</span><a href="/qwen3-coding-lab/">Overview</a><a href="/qwen3-coding-lab/articles/" aria-current="page">Articles</a><a href="/qwen3-coding-lab/experiments/">Experiments</a><a href="/qwen3-coding-lab/benchmarks/">Benchmarks</a><a href="/qwen3-coding-lab/about/">About the lab</a></nav></div>
+<main id="main">
+<header class="lab-wrap page-head"><h1>Articles</h1><p class="lede">Research notes from the lab.</p></header><section class="lab-wrap"><div class="filters" id="filters" hidden><label>Search articles<input type="search" id="q" autocomplete="off"></label><div class="chips" role="group" aria-label="Filter by topic"><button type="button" data-tag="" aria-pressed="true">All</button><button type="button" data-tag="evaluation" aria-pressed="false">evaluation</button><button type="button" data-tag="experiment log" aria-pressed="false">experiment log</button><button type="button" data-tag="failure analysis" aria-pressed="false">failure analysis</button><button type="button" data-tag="fine-tuning" aria-pressed="false">fine-tuning</button><button type="button" data-tag="hardware" aria-pressed="false">hardware</button><button type="button" data-tag="prompting" aria-pressed="false">prompting</button></div></div><p id="count" class="meta" aria-live="polite"></p><div class="cards" id="cards"><article class="card-a " data-tags="experiment log|prompting"><a class="card-img" href="/qwen3-coding-lab/articles/three-prompts-no-new-weights/" tabindex="-1" aria-hidden="true"><img src="/qwen3-coding-lab/assets/img/cover-prompts.svg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><time datetime="2026-11-30">30 November 2026</time> · 3 min read</p><h3><a href="/qwen3-coding-lab/articles/three-prompts-no-new-weights/">Three prompts, no new weights</a></h3><p>What changed, and what did not, across the first Qwen3 1.7B configuration experiments.</p><div class="tags"><span class="tag">experiment log</span><span class="tag">prompting</span></div></div></article><article class="card-a " data-tags="failure analysis|evaluation"><a class="card-img" href="/qwen3-coding-lab/articles/keyword-passes-code-fails/" tabindex="-1" aria-hidden="true"><img src="/qwen3-coding-lab/assets/img/cover-keywords.svg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><time datetime="2026-11-30">30 November 2026</time> · 3 min read</p><h3><a href="/qwen3-coding-lab/articles/keyword-passes-code-fails/">When the keyword check passes and the code doesn't</a></h3><p>A close reading of recorded answers shows why string matching cannot stand in for running code.</p><div class="tags"><span class="tag">failure analysis</span><span class="tag">evaluation</span></div></div></article><article class="card-a " data-tags="hardware|fine-tuning|prompting"><a class="card-img" href="/qwen3-coding-lab/articles/prompting-is-not-training/" tabindex="-1" aria-hidden="true"><img src="/qwen3-coding-lab/assets/img/cover-hardware.svg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><time datetime="2026-11-30">30 November 2026</time> · 2 min read</p><h3><a href="/qwen3-coding-lab/articles/prompting-is-not-training/">Prompting is not training</a></h3><p>Why no weights have changed, and what has to be true before a LoRA experiment starts.</p><div class="tags"><span class="tag">hardware</span><span class="tag">fine-tuning</span><span class="tag">prompting</span></div></div></article></div></section>
+</main>
+<footer class="footer"><div class="lab-wrap"><div class="footer-inner">
+<div><div class="footer-copy">Qwen3 Coding Lab · © 2026 Dr_Animalis</div><div class="footer-tag">Configuration experiments only. No model weights have been trained.</div></div>
+<div class="footer-links"><a href="https://github.com/dranimalis/qwen3-coding-lab">Experiment repo</a><a href="/qwen3-coding-lab/feed.xml">RSS</a><a href="/">Portfolio</a></div>
+</div></div></footer>
+<script src="/js/script.js"></script>
+<script src="/qwen3-coding-lab/assets/lab.js" defer></script>
+</body>
+</html>

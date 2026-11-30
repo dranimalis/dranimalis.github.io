@@ -13,5 +13,43 @@
     <priority>0.8</priority>
   </url>
 
-  <url><loc>https://dranimalis.is-a.dev/qwen3-coding-lab/</loc></url>
+
+  <!-- qwen3-lab:start -->
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/about/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/articles/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/articles/keyword-passes-code-fails/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/articles/prompting-is-not-training/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/articles/three-prompts-no-new-weights/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/benchmarks/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/benchmarks/responses/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://dranimalis.is-a.dev/qwen3-coding-lab/experiments/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <!-- qwen3-lab:end -->
 </urlset>

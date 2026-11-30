@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · Qwen3 Coding Lab</title>
+<meta name="description" content="Purpose, method, goals and transparency notes for Qwen3 Coding Lab.">
+<link rel="canonical" href="https://dranimalis.is-a.dev/qwen3-coding-lab/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qwen3 Coding Lab">
+<meta property="og:title" content="About">
+<meta property="og:description" content="Purpose, method, goals and transparency notes for Qwen3 Coding Lab.">
+<meta property="og:url" content="https://dranimalis.is-a.dev/qwen3-coding-lab/about/">
+<meta property="og:image" content="https://dranimalis.is-a.dev/qwen3-coding-lab/assets/img/og-home.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080c12">
+<link rel="icon" href="/qwen3-coding-lab/assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Qwen3 Coding Lab" href="/qwen3-coding-lab/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/qwen3-coding-lab/assets/lab.css">
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav scrolled" id="nav" aria-label="Site">
+<div class="nav-inner">
+<a href="/" class="logo" aria-label="Dr_Animalis home">Dr_Animalis<span class="dot">.is-a.dev</span></a>
+<ul class="nav-links"><li><a class="nav-link" href="/">Home</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#projects">Projects</a></li><li><a class="nav-link" href="/#skills">Skills</a></li><li><a class="nav-link" href="/#contact">Contact</a></li><li><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></li></ul>
+<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/#about">About</a><a class="nav-link" href="/#projects">Projects</a><a class="nav-link" href="/#skills">Skills</a><a class="nav-link" href="/#contact">Contact</a><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></div>
+<div class="lab-bar"><nav class="lab-wrap" aria-label="Qwen3 Coding Lab"><span class="lab-mark">qwen3-lab/</span><a href="/qwen3-coding-lab/">Overview</a><a href="/qwen3-coding-lab/articles/">Articles</a><a href="/qwen3-coding-lab/experiments/">Experiments</a><a href="/qwen3-coding-lab/benchmarks/">Benchmarks</a><a href="/qwen3-coding-lab/about/" aria-current="page">About the lab</a></nav></div>
+<main id="main">
+<header class="lab-wrap page-head"><h1>About the lab</h1><p class="lede">An experimental research journal exploring local language models, coding performance, prompt engineering, model configurations, and iterative improvements.</p></header>
+<section class="lab-wrap narrow prose"><h2>Purpose</h2><p>To investigate whether a small Qwen3 model can become a more reliable coding assistant, and to keep an honest record of what happens along the way.</p>
+<h2>Method</h2><p>Keep the original model untouched. Create experimental variants. Test them on the same coding prompts. Save the raw responses, review them, and record what changed after each round.</p><figure class="fig "><img src="/qwen3-coding-lab/assets/img/workflow.svg" width="1200" height="440" alt="Experiment loop diagram" loading="lazy"><figcaption>Diagram of the experiment loop.</figcaption></figure>
+<h2>Researcher's goals</h2><p>Dr_Animalis is a full-stack developer who experiments with local models. The recorded goals for this project are to:</p><ul><li>replace keyword screening with executable tests;</li><li>collect a clean, reviewed coding dataset;</li><li>find out whether adapter training is feasible on suitable hardware;</li><li>keep a trained adapter only if it measurably helps without damaging other tasks.</li></ul>
+<h2>Environment</h2><div class="scroll" tabindex="0" role="region" aria-label="Experiment environment"><table><caption>Experiment environment</caption><thead><tr><th scope="col">Component</th><th scope="col">Recorded</th></tr></thead><tbody><tr><th scope="row">Operating system</th><td>Ubuntu 24.04</td></tr><tr><th scope="row">CPU</th><td>4 cores (vCPUs)</td></tr><tr><th scope="row">Memory</th><td>7.7 GiB</td></tr><tr><th scope="row">GPU</th><td>None detected</td></tr><tr><th scope="row">Runtime</th><td>Ollama (version not recorded)</td></tr><tr><th scope="row">Model</th><td><code>qwen3:1.7b-q4_K_M</code></td></tr></tbody></table></div>
+<h2>Transparency</h2><p>All three variants changed prompts and settings only. No neural-network weights have been modified. The experiments were assisted by ChatGPT. The blog text and illustrations were produced with AI assistance from the repository records. There are no experiment screenshots in those records, so none are shown; recorded model output appears as text.</p>
+<p>Records and code: <a href="https://github.com/dranimalis/qwen3-coding-lab">github.com/dranimalis/qwen3-coding-lab</a> (MIT licence).</p></section>
+</main>
+<footer class="footer"><div class="lab-wrap"><div class="footer-inner">
+<div><div class="footer-copy">Qwen3 Coding Lab · © 2026 Dr_Animalis</div><div class="footer-tag">Configuration experiments only. No model weights have been trained.</div></div>
+<div class="footer-links"><a href="https://github.com/dranimalis/qwen3-coding-lab">Experiment repo</a><a href="/qwen3-coding-lab/feed.xml">RSS</a><a href="/">Portfolio</a></div>
+</div></div></footer>
+<script src="/js/script.js"></script>
+<script src="/qwen3-coding-lab/assets/lab.js" defer></script>
+</body>
+</html>

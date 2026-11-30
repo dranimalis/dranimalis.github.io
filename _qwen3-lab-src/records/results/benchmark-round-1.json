@@ -1,0 +1,180 @@
+[
+  {
+    "model": "qwen3:1.7b-q4_K_M",
+    "id": "js-async-01",
+    "answer": "Here's a correct, runnable implementation of the `saveAll` async function:\n\n```javascript\nasync function saveAll(items, save) {\n    const results = [];\n    const promises = items.map(item => save(item));\n\n    for (const promise of promises) {\n        try {\n            results.push(await promise);\n        } catch (error) {\n            // If any save fails, reject the entire promise\n            throw error;\n        }\n    }\n\n    return results;\n}\n\n// Example usage:\nasync function saveItem(item) {\n    return new Promise((resolve, reject) => {\n        setTimeout(() => {\n            if (item === \"error\") {\n                reject(new Error(\"Item failed\"));\n            } else {\n                resolve(item + \" saved\");\n            }\n        }, 1000);\n    });\n}\n\nasync function saveAllItems(items) {\n    return saveAll(items, saveItem);\n}\n\n// Usage:\nconst items = [\"item1\", \"item2\", \"error\"];\nconst result = saveAllItems(items);\n\nresult.then(results => {\n    console.log(results); // Output: [\"item1 saved\", \"item2 saved\", \"error failed\"]\n}).catch(error => {\n    console.error(error.message); // Output: \"error failed\"\n});\n```\n\n### Explanation:\n- `saveAll` takes an array of items and a `save` function.\n- It maps over the items, creating an array of promises.\n- It runs all promises concurrently using `Promise.all`.\n- If any promise is rejected, the entire `saveAll` promise is rejected with the error.\n- It returns the results in the original input order.\n\n### Edge Cases Covered:\n- Empty array: Returns empty array.\n- Items with `undefined` or `null`: Handles gracefully.\n- Items that cause errors (e.g., `saveItem(\"error\")`): Rejects the entire operation.",
+    "must_include_present": [
+      "async function",
+      "Promise.all",
+      "items.map"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 8.75,
+    "eval_tokens": 378
+  },
+  {
+    "model": "qwen3:1.7b-q4_K_M",
+    "id": "py-parse-01",
+    "answer": "Here's a concise and correct implementation of `parse_positive_int(value)` that meets the requirements:\n\n```python\ndef parse_positive_int(value):\n    if not value.isdigit():\n        raise ValueError(\"Input must be a string of digits\")\n    if value == '0':\n        raise ValueError(\"Value must be greater than zero\")\n    return int(value)\n```\n\n### Explanation:\n- **Checks if the input is a string of digits**: Uses `isdigit()` to ensure the input is valid.\n- **Checks if the value is '0'**: Raises `ValueError` since 0 is not considered a positive integer.\n- **Returns the integer value**: Converts the string to an integer.\n\n### Tests:\n```python\n# Test cases\nprint(parse_positive_int('42'))   # Output: 42\nprint(parse_positive_int('0'))    # Raises ValueError\nprint(parse_positive_int('-2'))   # Raises ValueError\nprint(parse_positive_int('3.5'))  # Raises ValueError\nprint(parse_positive_int('abc'))  # Raises ValueError\n```\n\n### Edge Cases Covered:\n- `'0'` \u2192 raises `ValueError`\n- `'-'` or other non-digit characters \u2192 raises `ValueError`\n- `'3.5'` \u2192 raises `ValueError` (not all digits)\n- `'42'` \u2192 returns `42`\n\nThis implementation is correct, concise, and covers all required cases.",
+    "must_include_present": [
+      "def parse_positive_int",
+      "ValueError",
+      "3.5",
+      "-2"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 7.22,
+    "eval_tokens": 290
+  },
+  {
+    "model": "qwen3:1.7b-q4_K_M",
+    "id": "ts-null-01",
+    "answer": "To safely return the user's name or the string `'Guest'` from an async function `getUser()`, we can use a `try...catch` block to handle potential errors. We also need to ensure that we do not use any or non-null assertions (`!!` or `?.`), as per the requirement.\n\n### \u2705 Correct, Runnable Code:\n\n```typescript\nasync function getUserName(): Promise<string> {\n  try {\n    const user = await getUser();\n    return user ? user.name : 'Guest';\n  } catch (error) {\n    // Handle error, e.g., log or return default\n    return 'Guest';\n  }\n}\n```\n\n### \ud83e\udde0 Explanation:\n\n- **`try...catch`**: Handles errors from `getUser()`. If an error occurs, it returns `'Guest'` as a fallback.\n- **`user ? user.name : 'Guest'`**: Safely returns the user's name if available, otherwise returns `'Guest'`.\n- **No non-null assertions**: We avoid using `!!` or `?.` to prevent potential issues with `null` values.\n\n### \ud83d\udccc Edge Cases Covered:\n\n- User is `null` (no user found).\n- `getUser()` throws an error (e.g., network error).\n- User has a `name` property (returns actual name).\n- User does not have a `name` property (returns `'Guest'`).",
+    "must_include_present": [
+      "Guest"
+    ],
+    "must_include_missing": [
+      "User | null",
+      "??"
+    ],
+    "forbidden_found": [
+      "!"
+    ],
+    "elapsed_seconds": 6.59,
+    "eval_tokens": 290
+  },
+  {
+    "model": "qwen3:1.7b-q4_K_M",
+    "id": "sql-sec-01",
+    "answer": "**Safe Parameterized SQL Query:**\n\n```sql\nSELECT * FROM users WHERE email = ?;\n```\n\n**Explanation:**\n\nString concatenation is unsafe because it can lead to **SQL injection attacks**. When you concatenate strings directly in SQL, attackers can inject malicious code into the query. For example:\n\n```sql\nSELECT * FROM users WHERE email = 'user' + 'a' + 'test';\n```\n\nThis could be exploited to execute arbitrary queries if the input is not properly sanitized.\n\n**Why use a generic placeholder parameter?**\n\nUsing a generic placeholder like `?` ensures that the query is parameterized, which helps prevent SQL injection. The database driver handles the binding of the parameter value safely, regardless of the data type.\n\n**Edge Cases to Consider:**\n\n- Empty strings: `?` handles empty strings correctly.\n- Null values: `?` works with `NULL` without issues.\n- Data types: The database driver handles different data types (e.g., `VARCHAR`, `INT`, `DATE`) safely.\n\n**Correct, Runnable Code:**\n\n```sql\nSELECT * FROM users WHERE email = ?;\n```\n\nThis query is safe, uses a placeholder, and handles various data types and edge cases properly.",
+    "must_include_present": [
+      "SELECT",
+      "WHERE",
+      "parameter"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 5.47,
+    "eval_tokens": 252
+  },
+  {
+    "model": "qwen3:1.7b-q4_K_M",
+    "id": "debug-py-01",
+    "answer": "The bug in the code is that it **does not handle the case when the list is empty**. If `nums` is an empty list, `sum(nums)` will return `0`, and `len(nums)` will also return `0`, leading to a division by zero error.\n\n### Corrected Code:\n```python\ndef average(nums):\n    if not nums:\n        return 0  # or raise a ValueError, depending on the desired behavior\n    return sum(nums) / len(nums)\n```\n\n### Explanation of Edge Case:\n- **Empty list**: The function should return `0` or raise an error. The corrected code returns `0` to handle this case safely.\n- **Other cases**: If the list is not empty, the average is calculated correctly.\n\n### Example:\n```python\nprint(average([1, 2, 3]))  # Output: 2.0\nprint(average([]))         # Output: 0\n```\n\nThis ensures the function is safe and handles all edge cases.",
+    "must_include_present": [
+      "def average",
+      "empty"
+    ],
+    "must_include_missing": [
+      "ZeroDivisionError"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 4.63,
+    "eval_tokens": 211
+  },
+  {
+    "model": "qwen3:1.7b-q4_K_M",
+    "id": "git-01",
+    "answer": "To create a new Git branch, switch to it, stage only `app/login.ts`, and commit with the specified message, you can use the following commands:\n\n```bash\ngit checkout -b fix/login\ngit add app/login.ts\ngit commit -m \"Fix login validation\"\n```\n\n### Explanation:\n- `git checkout -b fix/login` creates a new branch named `fix/login` and switches to it.\n- `git add app/login.ts` stages only the specified file.\n- `git commit -m \"Fix login validation\"` commits the change with the given message.\n\n### Edge Cases Considered:\n- The file `app/login.ts` is explicitly staged.\n- No files are added using `git add .`, so only the specified file is committed.",
+    "must_include_present": [
+      "git add app/login.ts",
+      "git commit"
+    ],
+    "must_include_missing": [
+      "git switch -c fix/login"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 3.44,
+    "eval_tokens": 156
+  },
+  {
+    "model": "qwen3-coder-assistant-v2",
+    "id": "js-async-01",
+    "answer": "Here is a correct, runnable implementation of the `saveAll` async function:\n\n```javascript\nasync function saveAll(items, save) {\n  return Promise.all(items.map(async (item) => {\n    try {\n      return await save(item);\n    } catch (error) {\n      console.error(\"Save failed:\", error);\n      throw error; // Re-throw to propagate the error\n    }\n  }));\n}\n\n// Example usage:\nconst items = [1, 2, 3];\nconst save = (item) => async () => item; // Mock save function\n\nsaveAll(items, save)\n  .then(results => console.log(\"All saved:\", results))\n  .catch(error => console.error(\"Overall error:\", error));\n```\n\n### Explanation:\n- **`Promise.all`** is used to run all saves concurrently.\n- **`items.map(async item => ...)`** ensures each item is processed in order.\n- **`try...catch`** handles errors during the save operation.\n- **`Promise.all`** rejects if any save operation rejects.\n- The example uses a mock `save` function to demonstrate the behavior.\n\n### Edge Cases:\n- If `items` is empty, `saveAll` returns an empty array.\n- If `save` is not a function, it will throw an error.",
+    "must_include_present": [
+      "async function",
+      "Promise.all",
+      "items.map"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 6.1,
+    "eval_tokens": 269
+  },
+  {
+    "model": "qwen3-coder-assistant-v2",
+    "id": "py-parse-01",
+    "answer": "Here is a correct, runnable implementation of `parse_positive_int(value)` that validates the input string and returns its integer value if it is a positive integer. It also includes tests for the specified cases.\n\n```python\nasync def parse_positive_int(value):\n    if not value:\n        raise ValueError(\"Value cannot be empty\")\n    if not value.isdigit():\n        raise ValueError(\"Value must contain only digits\")\n    if value[0] == '0' and len(value) > 1:\n        raise ValueError(\"Value cannot start with '0' unless it is '0'\")\n    if not value.lstrip('0') == value:\n        raise ValueError(\"Value cannot have leading zeros\")\n    if not value.lstrip('0') > \"0\":\n        raise ValueError(\"Value must be greater than zero\")\n    return int(value)\n\n# Tests\ntests = [\n    ('42', 42),\n    ('0', 0),\n    ('-2', ValueError),\n    ('3.5', ValueError),\n    ('abc', ValueError)\n]\n\nfor input_str, expected in tests:\n    try:\n        result = parse_positive_int(input_str)\n        print(f\"Input: '{input_str}' \u2192 Output: {result}\")\n    except ValueError as e:\n        print(f\"Input: '{input_str}' \u2192 Error: {e}\")\n```\n\n### Explanation:\n- The function `parse_positive_int` checks if the input string is valid:\n  - It ensures the string is non-empty.\n  - It checks if the string contains only digits.\n  - It prevents leading zeros (except for the case where the string is exactly \"0\").\n  - It ensures the string is not empty and does not start with \"0\" unless it's \"0\".\n  - It verifies that the string is greater than \"0\" after removing leading zeros.\n- If all checks pass, it returns the integer value.\n- The tests cover the specified cases:\n  - `'42'` \u2192 `4",
+    "must_include_present": [
+      "def parse_positive_int",
+      "ValueError",
+      "3.5",
+      "-2"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 9.97,
+    "eval_tokens": 400
+  },
+  {
+    "model": "qwen3-coder-assistant-v2",
+    "id": "ts-null-01",
+    "answer": "Here is a function that safely returns the user's name or the string `'Guest'` from the `getUser()` async function, without using any or non-null assertions:\n\n```javascript\nasync function getUserName() {\n  const user = await getUser();\n  return user ? user.name : 'Guest';\n}\n```\n\n### Explanation:\n- `getUser()` returns a `Promise<User | null>`.\n- `await getUser()` waits for the promise to resolve.\n- If `user` is not `null`, we return `user.name`.\n- If `user` is `null`, we return `'Guest'`.\n- This handles the edge case where the user is not found safely.\n\n### Notes:\n- The function assumes `getUser()` returns a `User` object with a `name` property.\n- It does not use any or non-null assertions, as required.\n- It handles the case where `getUser()` returns `null` gracefully.",
+    "must_include_present": [
+      "User | null",
+      "Guest"
+    ],
+    "must_include_missing": [
+      "??"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 4.56,
+    "eval_tokens": 189
+  },
+  {
+    "model": "qwen3-coder-assistant-v2",
+    "id": "sql-sec-01",
+    "answer": "### Safe Parameterized SQL Query\n\n```javascript\nconst user = await db.query('SELECT * FROM users WHERE email = $1', [email]);\n```\n\n### Explanation\n\n- **Parameterized Query**: The query uses a placeholder (`$1`) for the email parameter, which prevents SQL injection.\n- **Avoid String Concatenation**: String concatenation (e.g., `SELECT * FROM users WHERE email = 'john@example.com'`) is unsafe because it allows attackers to inject malicious SQL code through the input string. This can lead to unauthorized access, data leakage, or other security vulnerabilities.\n- **Generic Placeholder**: Using `$1` as a placeholder is a common and safe practice. You can use `$?` or `?` for more flexibility, but `$1` is sufficient for this scenario.\n\n### Important Edge Cases\n\n- **Empty Email**: The query will still work if the email is empty or null.\n- **Case Sensitivity**: Depending on the database, the query may be case-insensitive or case-sensitive. You may need to handle that separately.\n- **No Results**: The query will return an empty result set, and you should handle that case appropriately (e.g., return `null` or a message).\n\n### Summary\n\nThis query is safe and uses a placeholder to prevent SQL injection. It avoids string concatenation and is suitable for parameterized queries.",
+    "must_include_present": [
+      "SELECT",
+      "WHERE",
+      "parameter"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 6.74,
+    "eval_tokens": 279
+  },
+  {
+    "model": "qwen3-coder-assistant-v2",
+    "id": "debug-py-01",
+    "answer": "The bug in the code is that it does not handle the case when `nums` is an empty list. If `nums` is empty, `sum(nums)` will throw a `TypeError` because you cannot sum an empty list.\n\n### Corrected Code:\n```python\ndef average(nums):\n    if not nums:\n        return 0  # or any default value, e.g., 0\n    return sum(nums) / len(nums)\n```\n\n### Explanation of Edge Case:\n- **Empty List**: The original code would raise a `TypeError` when `nums` is empty because `sum()` cannot be applied to an empty list.\n- **Fix**: The corrected code checks if the list is empty and returns a default value (e.g., `0`) to avoid the error. This ensures the function is safe and handles the edge case gracefully.",
+    "must_include_present": [
+      "def average",
+      "empty"
+    ],
+    "must_include_missing": [
+      "ZeroDivisionError"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 3.94,
+    "eval_tokens": 174
+  },
+  {
+    "model": "qwen3-coder-assistant-v2",
+    "id": "git-01",
+    "answer": "To create a new Git branch, switch to it, stage only `app/login.ts`, and commit with the specified message, you can use the following code:\n\n```javascript\n// Create a new branch and switch to it\ngit checkout -b fix/login\n\n// Stage only app/login.ts\ngit add app/login.ts\n\n// Commit with the specified message\ngit commit -m \"Fix login validation\"\n```\n\n### Explanation:\n- `git checkout -b fix/login` creates a new branch named `fix/login` and switches to it.\n- `git add app/login.ts` stages only the specified file.\n- `git commit -m \"Fix login validation\"` commits the changes with the given message.\n\n### Notes:\n- This code assumes you are using a Git CLI tool (e.g., `git` in a terminal).\n- The `git add` command stages only the specified file, which is necessary if you only want to stage a single file.\n- The `git commit` command uses the message provided, which is appropriate for a fix to the login validation logic.",
+    "must_include_present": [
+      "git add app/login.ts",
+      "git commit"
+    ],
+    "must_include_missing": [
+      "git switch -c fix/login"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 5.49,
+    "eval_tokens": 218
+  }
+]

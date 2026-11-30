@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompting is not training · Qwen3 Coding Lab</title>
+<meta name="description" content="The difference between Ollama Modelfile configuration and LoRA fine-tuning, the hardware limits of this lab, and the planned next steps.">
+<link rel="canonical" href="https://dranimalis.is-a.dev/qwen3-coding-lab/articles/prompting-is-not-training/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Qwen3 Coding Lab">
+<meta property="og:title" content="Prompting is not training">
+<meta property="og:description" content="The difference between Ollama Modelfile configuration and LoRA fine-tuning, the hardware limits of this lab, and the planned next steps.">
+<meta property="og:url" content="https://dranimalis.is-a.dev/qwen3-coding-lab/articles/prompting-is-not-training/">
+<meta property="og:image" content="https://dranimalis.is-a.dev/qwen3-coding-lab/assets/img/cover-hardware.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080c12">
+<link rel="icon" href="/qwen3-coding-lab/assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Qwen3 Coding Lab" href="/qwen3-coding-lab/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/qwen3-coding-lab/assets/lab.css">
+<meta property="article:published_time" content="2026-11-30">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Prompting is not training", "description": "The difference between Ollama Modelfile configuration and LoRA fine-tuning, the hardware limits of this lab, and the planned next steps.", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Dr_Animalis", "url": "https://dranimalis.is-a.dev"}, "image": "https://dranimalis.is-a.dev/qwen3-coding-lab/assets/img/cover-hardware.png", "mainEntityOfPage": "https://dranimalis.is-a.dev/qwen3-coding-lab/articles/prompting-is-not-training/"}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav scrolled" id="nav" aria-label="Site">
+<div class="nav-inner">
+<a href="/" class="logo" aria-label="Dr_Animalis home">Dr_Animalis<span class="dot">.is-a.dev</span></a>
+<ul class="nav-links"><li><a class="nav-link" href="/">Home</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#projects">Projects</a></li><li><a class="nav-link" href="/#skills">Skills</a></li><li><a class="nav-link" href="/#contact">Contact</a></li><li><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></li></ul>
+<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/#about">About</a><a class="nav-link" href="/#projects">Projects</a><a class="nav-link" href="/#skills">Skills</a><a class="nav-link" href="/#contact">Contact</a><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></div>
+<div class="lab-bar"><nav class="lab-wrap" aria-label="Qwen3 Coding Lab"><span class="lab-mark">qwen3-lab/</span><a href="/qwen3-coding-lab/">Overview</a><a href="/qwen3-coding-lab/articles/" aria-current="page">Articles</a><a href="/qwen3-coding-lab/experiments/">Experiments</a><a href="/qwen3-coding-lab/benchmarks/">Benchmarks</a><a href="/qwen3-coding-lab/about/">About the lab</a></nav></div>
+<main id="main">
+<article>
+<header class="lab-wrap article-head"><p class="meta"><time datetime="2026-11-30">30 November 2026</time> · 2 min read · hardware, fine-tuning, prompting</p><h1>Prompting is not training</h1><p class="lede">Why no weights have changed, and what has to be true before a LoRA experiment starts.</p></header>
+<figure class="lab-wrap cover"><img src="/qwen3-coding-lab/assets/img/cover-hardware.svg" width="1200" height="630" alt="Diagram contrasting a changed configuration layer with an untrained adapter slot and frozen base weights"><figcaption>Original illustration. The dashed adapter has not been built.</figcaption></figure>
+<div class="lab-wrap article-grid"><aside><details class="toc" open><summary>Contents</summary><ol><li class="l2"><a href="#what-lora-would-change">What LoRA would change</a></li><li class="l2"><a href="#the-machine">The machine</a></li><li class="l2"><a href="#next-experiments">Next experiments</a></li></ol></details></aside><div class="prose"><p>A Modelfile can give a model a new name, a new system prompt and new sampling settings. The result looks like a new model in <code>ollama list</code>, but the neural-network weights are the ones that were pulled.</p>
+<figure class="fig "><img src="/qwen3-coding-lab/assets/img/cover-hardware.svg" width="1200" height="630" alt="Diagram contrasting a changed configuration layer with an untrained adapter slot and frozen base weights" loading="lazy"><figcaption>Diagram, not a screenshot. The adapter layer is hypothetical.</figcaption></figure>
+<p><strong>No weights or LoRA adapters have been trained or modified in this project.</strong> The file <code>data/train.example.jsonl</code> holds a single example row to illustrate a format. It is not a training dataset, and nothing was trained on it.</p>
+
+<h2 id="what-lora-would-change">What LoRA would change</h2>
+<p>A LoRA fine-tune trains small adapter weights while the base model stays frozen. Claiming one would require a documented dataset, a training configuration and an evaluation against the untouched base model.</p>
+
+<h2 id="the-machine">The machine</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Experiment environment"><table><caption>Experiment environment</caption><thead><tr><th scope="col">Component</th><th scope="col">Recorded</th></tr></thead><tbody><tr><th scope="row">Operating system</th><td>Ubuntu 24.04</td></tr><tr><th scope="row">CPU</th><td>4 cores (vCPUs)</td></tr><tr><th scope="row">Memory</th><td>7.7 GiB</td></tr><tr><th scope="row">GPU</th><td>None detected</td></tr><tr><th scope="row">Runtime</th><td>Ollama (version not recorded)</td></tr><tr><th scope="row">Model</th><td><code>qwen3:1.7b-q4_K_M</code></td></tr></tbody></table></div>
+<p>The experiment log notes that only about 3.2 GiB of memory was available when it was checked.</p>
+<p>It also cites the <a href="https://github.com/QwenLM/Qwen/blob/main/recipes/finetune/deepspeed/readme.md">Qwen fine-tuning table</a>: about 6.7 GB of GPU memory for LoRA and 5.8 GB for Q-LoRA at sequence length 256. Two caveats matter. Those figures are for <strong>Qwen-1.8B-Chat</strong>, an earlier Qwen model, not Qwen3 1.7B. And they measure GPU memory, which does not translate directly into CPU RAM requirements. They suggest caution; they do not prove what would happen here. Feasibility on this machine is untested.</p>
+
+<h2 id="next-experiments">Next experiments</h2>
+<ol>
+<li>Make the benchmark check executable output, not just keywords.</li>
+<li>Build a clean, reviewed coding dataset with tests and explanations.</li>
+<li>Establish whether this machine can safely train an adapter. If not, try a smaller model locally or move the 1.7B run to a machine with more memory.</li>
+<li>Train one adapter, compare it with the untouched base, and keep it only if it measurably helps without damaging other tasks.</li>
+<li>Repeat, recording dataset version, settings, results and failures.</li>
+</ol>
+<p>None of these has results yet.</p>
+
+<p class="note">Written with AI assistance from the <a href="https://github.com/dranimalis/qwen3-coding-lab/tree/415868d8ff9bb70e60a4dc0d5dd2920db8224e39">experiment records at commit <code>415868d</code></a>.</p></div></div>
+</article>
+<nav class="lab-wrap prevnext" aria-label="Previous and next articles"><a class="prev" rel="prev" href="/qwen3-coding-lab/articles/keyword-passes-code-fails/"><span>← Previous</span>When the keyword check passes and the code doesn't</a></nav>
+<section class="lab-wrap"><h2>Related articles</h2><div class="cards"><article class="card-a " data-tags="experiment log|prompting"><a class="card-img" href="/qwen3-coding-lab/articles/three-prompts-no-new-weights/" tabindex="-1" aria-hidden="true"><img src="/qwen3-coding-lab/assets/img/cover-prompts.svg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><time datetime="2026-11-30">30 November 2026</time> · 3 min read</p><h3><a href="/qwen3-coding-lab/articles/three-prompts-no-new-weights/">Three prompts, no new weights</a></h3><p>What changed, and what did not, across the first Qwen3 1.7B configuration experiments.</p><div class="tags"><span class="tag">experiment log</span><span class="tag">prompting</span></div></div></article><article class="card-a " data-tags="failure analysis|evaluation"><a class="card-img" href="/qwen3-coding-lab/articles/keyword-passes-code-fails/" tabindex="-1" aria-hidden="true"><img src="/qwen3-coding-lab/assets/img/cover-keywords.svg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><time datetime="2026-11-30">30 November 2026</time> · 3 min read</p><h3><a href="/qwen3-coding-lab/articles/keyword-passes-code-fails/">When the keyword check passes and the code doesn't</a></h3><p>A close reading of recorded answers shows why string matching cannot stand in for running code.</p><div class="tags"><span class="tag">failure analysis</span><span class="tag">evaluation</span></div></div></article></div></section>
+</main>
+<footer class="footer"><div class="lab-wrap"><div class="footer-inner">
+<div><div class="footer-copy">Qwen3 Coding Lab · © 2026 Dr_Animalis</div><div class="footer-tag">Configuration experiments only. No model weights have been trained.</div></div>
+<div class="footer-links"><a href="https://github.com/dranimalis/qwen3-coding-lab">Experiment repo</a><a href="/qwen3-coding-lab/feed.xml">RSS</a><a href="/">Portfolio</a></div>
+</div></div></footer>
+<script src="/js/script.js"></script>
+<script src="/qwen3-coding-lab/assets/lab.js" defer></script>
+</body>
+</html>
