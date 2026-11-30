@@ -998,3 +998,10 @@ section {
         align-items: flex-start;
     }
 }
+
+/* six nav items: tighten spacing on narrow desktop widths */
+@media (min-width: 721px) and (max-width: 880px) {
+    .nav-links {
+        gap: var(--space-2);
+    }
+}

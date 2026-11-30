@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiments · Qwen3 Coding Lab</title>
+<meta name="description" content="Progression of the Qwen3 1.7B configuration experiments.">
+<link rel="canonical" href="https://dranimalis.is-a.dev/qwen3-coding-lab/experiments/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qwen3 Coding Lab">
+<meta property="og:title" content="Experiments">
+<meta property="og:description" content="Progression of the Qwen3 1.7B configuration experiments.">
+<meta property="og:url" content="https://dranimalis.is-a.dev/qwen3-coding-lab/experiments/">
+<meta property="og:image" content="https://dranimalis.is-a.dev/qwen3-coding-lab/assets/img/og-home.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080c12">
+<link rel="icon" href="/qwen3-coding-lab/assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Qwen3 Coding Lab" href="/qwen3-coding-lab/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/qwen3-coding-lab/assets/lab.css">
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav scrolled" id="nav" aria-label="Site">
+<div class="nav-inner">
+<a href="/" class="logo" aria-label="Dr_Animalis home">Dr_Animalis<span class="dot">.is-a.dev</span></a>
+<ul class="nav-links"><li><a class="nav-link" href="/">Home</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#projects">Projects</a></li><li><a class="nav-link" href="/#skills">Skills</a></li><li><a class="nav-link" href="/#contact">Contact</a></li><li><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></li></ul>
+<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/#about">About</a><a class="nav-link" href="/#projects">Projects</a><a class="nav-link" href="/#skills">Skills</a><a class="nav-link" href="/#contact">Contact</a><a class="nav-link" href="/qwen3-coding-lab/">Lab</a></div>
+<div class="lab-bar"><nav class="lab-wrap" aria-label="Qwen3 Coding Lab"><span class="lab-mark">qwen3-lab/</span><a href="/qwen3-coding-lab/">Overview</a><a href="/qwen3-coding-lab/articles/">Articles</a><a href="/qwen3-coding-lab/experiments/" aria-current="page">Experiments</a><a href="/qwen3-coding-lab/benchmarks/">Benchmarks</a><a href="/qwen3-coding-lab/about/">About the lab</a></nav></div>
+<main id="main">
+<header class="lab-wrap page-head"><h1>Experiment timeline</h1><p class="lede">Baseline, three prompt configurations, and what is planned. All dated records are from 30 November 2026.</p></header>
+<section class="lab-wrap"><ol class="timeline"><li class="tl-base"><span class="tl-stage">Baseline</span><h3>Untuned Qwen3 1.7B</h3><p>Round 1 keyword screen: 15/19, 1 forbidden flag. An earlier async test is recorded as suggesting .then() on an array (raw output not saved).</p></li><li class="tl-none"><span class="tl-stage">Configuration 1</span><h3>General coding brief, temperature 0.2</h3><p>Recorded as repeating the .then() mistake. No saved responses and no benchmark round.</p></li><li class="tl-v2"><span class="tl-stage">Configuration 2</span><h3>Explicit async rules, temperature 0.1</h3><p>Round 1: 16/19, no forbidden flags. Manual review found errors in the JavaScript, Python and TypeScript answers.</p></li><li class="tl-v3"><span class="tl-stage">Configuration 3</span><h3>Language-specific rules, temperature 0.05</h3><p>Round 2: 14/19, no forbidden flags. Some requested details still missing. Run conditions differ from round 1.</p></li><li class="tl-future"><span class="tl-stage">Future</span><h3>Executable tests, reviewed data, a first adapter</h3><p>Planned only. No training has been performed and there are no results.</p></li></ol></section>
+<section class="lab-wrap"><figure class="fig wide"><img src="/qwen3-coding-lab/assets/img/workflow.svg" width="1200" height="440" alt="Experiment loop from Modelfile to benchmark script, local Ollama, saved JSON, screening and review" loading="lazy"><figcaption>Diagram of the experiment loop.</figcaption></figure></section>
+<section class="lab-wrap narrow"><h2>Configurations</h2><div class="scroll" tabindex="0" role="region" aria-label="Settings as written in each Modelfile. Benchmark scripts override temperature per request."><table><caption>Settings as written in each Modelfile. Benchmark scripts override temperature per request.</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Temperature</th><th scope="col">num_ctx</th><th scope="col">System prompt</th><th scope="col">Benchmark</th></tr></thead><tbody><tr><th scope="row">First (<code>Modelfile</code>)</th><td>0.2</td><td>4096</td><td>119 words</td><td>No saved responses</td></tr><tr><th scope="row">Second (<code>Modelfile-v2</code>)</th><td>0.1</td><td>4096</td><td>103 words</td><td>Round 1</td></tr><tr><th scope="row">Third (<code>Modelfile-v3</code>)</th><td>0.05</td><td>4096</td><td>179 words</td><td>Round 2</td></tr></tbody></table></div><figure class="code wrap-code"><figcaption>Modelfile</figcaption><pre tabindex="0"><code class="language-dockerfile"><span class="t-k">FROM</span> qwen3:<span class="t-n">1</span>.7b-q4_K_M
+<span class="t-k">PARAMETER</span> temperature <span class="t-n">0.2</span>
+<span class="t-k">PARAMETER</span> num_ctx <span class="t-n">4096</span>
+<span class="t-k">SYSTEM</span> <span class="t-s">"You are a careful, practical coding assistant. Help users write, understand, debug, and improve software. First identify the language, runtime, framework, and constraints from the user's context. If essential information is missing, ask one focused question instead of guessing. Prefer correct, minimal, maintainable solutions over clever ones. When debugging, explain the root cause and provide a concrete patch. Check edge cases, input validation, errors, security, and performance when relevant. Never invent libraries, APIs, commands, or test results. If you cannot run code, say so and provide tests the user can run. Preserve the user's existing architecture and style unless asked to change them. Provide complete code when requested, and clearly label filenames and commands. Keep explanations concise and beginner-friendly."</span></code></pre></figure><figure class="code wrap-code"><figcaption>Modelfile-v2</figcaption><pre tabindex="0"><code class="language-dockerfile"><span class="t-k">FROM</span> qwen3:<span class="t-n">1</span>.7b-q4_K_M
+<span class="t-k">PARAMETER</span> temperature <span class="t-n">0.1</span>
+<span class="t-k">PARAMETER</span> num_ctx <span class="t-n">4096</span>
+<span class="t-k">SYSTEM</span> <span class="t-s">"You are a careful coding assistant. Correctness is more important than sounding confident. Before presenting code, mentally check that every method exists on the value's actual type, that promises are awaited correctly, and that the snippet is syntactically valid. Never call .then() on an array returned by Array.map. For concurrent async work, use await Promise.all(items.map(async item =&gt; save(item))) inside an async function, or Promise.all(items.map(save)); explain that Promise.all rejects if any input promise rejects. If all operations should settle regardless of failures, use Promise.allSettled. Do not claim code was executed unless it actually was. Prefer minimal, correct, maintainable code. State assumptions and uncertainty honestly."</span></code></pre></figure><figure class="code wrap-code"><figcaption>Modelfile-v3</figcaption><pre tabindex="0"><code class="language-dockerfile"><span class="t-k">FROM</span> qwen3:<span class="t-n">1</span>.7b-q4_K_M
+<span class="t-k">PARAMETER</span> temperature <span class="t-n">0.05</span>
+<span class="t-k">PARAMETER</span> num_ctx <span class="t-n">4096</span>
+<span class="t-k">SYSTEM</span> <span class="t-s">"You are a precise coding assistant. Solve the exact task, not a nearby task. Preserve requested language, function signatures, types, and constraints. Before answering, check code against the prompt line by line. Do not invent behavior of standard-library functions: for Python, sum([]) is 0; for JavaScript, Array.map returns an array, not a Promise. For concurrent JavaScript async work use await Promise.all(items.map(item =&gt; save(item))); Promise.all preserves input order and rejects if any promise rejects. Do not call .then on an array. For Python validation, distinguish strings from other input types when required, reject zero for positive integers, and do not add async unless requested. For TypeScript, preserve declared types and prefer nullish coalescing when appropriate. For SQL, provide a parameterized query and keep the example in SQL unless another language is requested. For shell commands, use the exact requested command when one is specified. Do not add irrelevant complexity, unsupported assumptions, or misleading comments. If uncertain, say what assumption is needed. Return complete, concise, syntactically valid code and a brief explanation. Never claim you ran code unless you actually did."</span></code></pre></figure>
+<p class="note">The changelog numbers its entries differently: Experiment 0 is the baseline plus early prompt variants, Experiment 1 the six-task benchmark, Experiment 2 prompt v3. Early records also disagree slightly on the first v2 follow-up (<a href="/qwen3-coding-lab/articles/three-prompts-no-new-weights/#second-configuration">details</a>).</p></section>
+</main>
+<footer class="footer"><div class="lab-wrap"><div class="footer-inner">
+<div><div class="footer-copy">Qwen3 Coding Lab · © 2026 Dr_Animalis</div><div class="footer-tag">Configuration experiments only. No model weights have been trained.</div></div>
+<div class="footer-links"><a href="https://github.com/dranimalis/qwen3-coding-lab">Experiment repo</a><a href="/qwen3-coding-lab/feed.xml">RSS</a><a href="/">Portfolio</a></div>
+</div></div></footer>
+<script src="/js/script.js"></script>
+<script src="/qwen3-coding-lab/assets/lab.js" defer></script>
+</body>
+</html>

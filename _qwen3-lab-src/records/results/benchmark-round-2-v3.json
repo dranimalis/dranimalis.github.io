@@ -1,0 +1,91 @@
+[
+  {
+    "model": "qwen3-coder-assistant-v3",
+    "id": "js-async-01",
+    "answer": "```python\nasync def saveAll(items, save):\n    results = []\n    await Promise.all(items.map(item => save(item)))\n    return results\n\n# Usage example\nasync def example():\n    items = [1, 2, 3]\n    async def save(item):\n        return item * 2\n    results = await saveAll(items, save)\n    print(results)  # Output: [2, 4, 6]\n```\n\nExplanation:  \n- `saveAll` uses `Promise.all` to run all saves concurrently.\n- It returns results in input order, as required.\n- If any save rejects, the entire operation rejects.\n- The example demonstrates how to use the function with a simple `save` function.",
+    "must_include_present": [
+      "Promise.all",
+      "items.map"
+    ],
+    "must_include_missing": [
+      "async function"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 4.88,
+    "eval_tokens": 151
+  },
+  {
+    "model": "qwen3-coder-assistant-v3",
+    "id": "py-parse-01",
+    "answer": "```python\ndef parse_positive_int(value):\n    if not value.isdigit():\n        raise ValueError(\"Input must contain only digits\")\n    num = int(value)\n    if num <= 0:\n        raise ValueError(\"Value must be greater than zero\")\n    return num\n\n# Tests\ntry:\n    print(parse_positive_int(\"42\"))  # Expected: 42\n    print(parse_positive_int(\"0\"))   # Expected: Error\n    parse_positive_int(\"-2\")         # Expected: Error\n    parse_positive_int(\"3.5\")        # Expected: Error\n    parse_positive_int(\"abc\")        # Expected: Error\nexcept ValueError as e:\n    print(f\"Error: {e}\")\n```\n\nExplanation: The function `parse_positive_int` checks if the input is a valid string of digits. If not, it raises a `ValueError`. It converts the string to an integer and checks if it is greater than zero. If not, it raises a `ValueError`. The tests validate the function with various inputs, including valid and invalid cases.",
+    "must_include_present": [
+      "def parse_positive_int",
+      "ValueError",
+      "3.5",
+      "-2"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 5.06,
+    "eval_tokens": 218
+  },
+  {
+    "model": "qwen3-coder-assistant-v3",
+    "id": "ts-null-01",
+    "answer": "```typescript\nfunction getUserName(): string {\n    return getUser().then(user => user ? user.name : 'Guest');\n}\n```\n\nExplanation:  \n- The function `getUserName` asynchronously retrieves a user from `getUser()`.\n- It then checks if a user was successfully retrieved (`user` is not `null`).\n- If a user exists, it returns their name; otherwise, it returns the string `'Guest'`.\n- No non-null assertions are used, as required.",
+    "must_include_present": [
+      "Guest"
+    ],
+    "must_include_missing": [
+      "User | null",
+      "??"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 2.54,
+    "eval_tokens": 98
+  },
+  {
+    "model": "qwen3-coder-assistant-v3",
+    "id": "sql-sec-01",
+    "answer": "```sql\nSELECT * FROM users WHERE email = ?\n```\n\nString concatenation is unsafe because it can lead to SQL injection attacks. It exposes the query to malicious input, allowing attackers to manipulate the query structure. Using a parameterized query, like the one above, ensures that input is properly sanitized and validated, preventing such attacks.",
+    "must_include_present": [
+      "SELECT",
+      "WHERE",
+      "parameter"
+    ],
+    "must_include_missing": [],
+    "forbidden_found": [],
+    "elapsed_seconds": 1.81,
+    "eval_tokens": 68
+  },
+  {
+    "model": "qwen3-coder-assistant-v3",
+    "id": "debug-py-01",
+    "answer": "The bug in the code is that it returns `sum(nums) / len(nums)` for an empty list, which would cause a division by zero error. To handle this safely, we need to check if the list is empty before performing the division.\n\n**Corrected code:**\n```python\ndef average(nums):\n    if not nums:\n        return 0  # Handle empty list safely\n    return sum(nums) / len(nums)\n```\n\n**Explanation of edge case:**\nThe edge case is when the input list is empty. In this case, the function returns `0` to avoid a division by zero error, ensuring the function is safe and robust.",
+    "must_include_present": [
+      "def average",
+      "empty"
+    ],
+    "must_include_missing": [
+      "ZeroDivisionError"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 3.4,
+    "eval_tokens": 135
+  },
+  {
+    "model": "qwen3-coder-assistant-v3",
+    "id": "git-01",
+    "answer": "```bash\ngit checkout -b fix/login\ngit add app/login.ts\ngit commit -m \"Fix login validation\"\n```\n\nExplanation: The commands create a new Git branch named `fix/login`, switch to it, stage only the file `app/login.ts`, and commit the change with the specified message. The `git add` command is not used explicitly, as required, to stage only the specific file.",
+    "must_include_present": [
+      "git add app/login.ts",
+      "git commit"
+    ],
+    "must_include_missing": [
+      "git switch -c fix/login"
+    ],
+    "forbidden_found": [],
+    "elapsed_seconds": 2.31,
+    "eval_tokens": 85
+  }
+]
